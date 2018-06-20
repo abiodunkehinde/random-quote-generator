@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quote Generator</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; }
+    .quote { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 500px; text-align: center; }
+    button { margin-top: 20px; padding: 10px 20px; background: #57606f; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="quote">
+    <p id="text">"Click the button to get inspired."</p>
+    <p id="author" style="margin-top:10px; font-style:italic;">— Unknown</p>
+    <button onclick="newQuote()">New Quote</button>
+  </div>
+  <script>
+    const quotes = [
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { text: "Innovation distinguishes between a leader and a follower.", author: "Steve Jobs" },
+      { text: "Stay hungry, stay foolish.", author: "Steve Jobs" },
+      { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House" }
+    ];
+    function newQuote() {
+      const q = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById('text').textContent = `"${q.text}"`;
+      document.getElementById('author').textContent = `— ${q.author}`;
+    }
+  </script>
+</body>
+</html>
